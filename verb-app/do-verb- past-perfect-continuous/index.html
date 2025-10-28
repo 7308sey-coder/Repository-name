@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Go동사 과거완료진행형 말하기 연습</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #2D3561 0%, #3F51B5 25%, #5E35B1 50%, #673AB7 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 12px;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 35px 35px;
+            animation: backgroundMove 30s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(35px, 35px); }
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 
+                0 30px 80px rgba(0,0,0,0.4),
+                0 0 0 1px rgba(255,255,255,0.6);
+            margin-bottom: 15px;
+            animation: slideUp 0.6s ease-out;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3F51B5, #5E35B1, #673AB7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #3F51B5 0%, #5E35B1 50%, #673AB7 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(63, 81, 181, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .info-box h2 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-box p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #7C4DFF 0%, #9C27B0 100%);
+            padding: 18px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(124, 77, 255, 0.4);
+            color: white;
+        }
+
+        .score-display .score {
+            font-size: 38px;
+            font-weight: 900;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            background: rgba(0,0,0,0.1);
+            height: 10px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3F51B5, #7C4DFF, #9C27B0);
+            height: 100%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgba(124, 77, 255, 0.6);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3F51B5 0%, #5E35B1 100%);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-mic {
+            background: linear-gradient(135deg, #7C4DFF 0%, #9C27B0 100%);
+            color: white;
+            font-size: 18px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(124, 77, 255, 0.5);
+        }
+
+        .btn-mic.listening {
+            background: linear-gradient(135deg, #E91E63 0%, #F44336 100%);
+            animation: micPulse 1.5s infinite;
+        }
+
+        @keyframes micPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #B39DDB 0%, #CE93D8 100%);
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 20px;
+            font-size: 11px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px 4px;
+            text-align: center;
+            border: 1px solid rgba(124, 77, 255, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #3F51B5 0%, #5E35B1 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        td {
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .current-row {
+            background: linear-gradient(135deg, #E1F5FE 0%, #B3E5FC 30%) !important;
+            animation: rowGlow 2s infinite;
+        }
+
+        @keyframes rowGlow {
+            0%, 100% { box-shadow: inset 0 0 20px rgba(63, 81, 181, 0.2); }
+            50% { box-shadow: inset 0 0 25px rgba(63, 81, 181, 0.3); }
+        }
+
+        .correct-answer {
+            color: #1565C0;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .attempts-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 700;
+            margin-left: 3px;
+            background: linear-gradient(135deg, #7C4DFF, #9C27B0);
+            color: white;
+            box-shadow: 0 2px 6px rgba(124, 77, 255, 0.3);
+        }
+
+        .attempts-badge.perfect {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .attempts-badge.good {
+            background: linear-gradient(135deg, #FFD93D, #6BCF7F);
+        }
+
+        .feedback {
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            color: #1B5E20;
+            animation: correctBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid #81C784;
+        }
+
+        @keyframes correctBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .feedback.wrong {
+            background: linear-gradient(135deg, #FFEBEE, #EF9A9A);
+            color: #B71C1C;
+            animation: shake 0.5s;
+            border: 2px solid #E57373;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            75% { transform: translateX(15px); }
+        }
+
+        .feedback.error {
+            background: linear-gradient(135deg, #FFF3E0, #FFCC80);
+            color: #E65100;
+            font-size: 14px;
+            border: 2px solid #FFB74D;
+        }
+
+        .celebration {
+            text-align: center;
+        }
+
+        .trophy {
+            font-size: 90px;
+            margin-bottom: 20px;
+            animation: trophyBounce 1s infinite;
+        }
+
+        @keyframes trophyBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .instruction {
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.1), rgba(156, 39, 176, 0.1));
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px solid rgba(124, 77, 255, 0.2);
+        }
+
+        .instruction-title {
+            font-weight: 700;
+            color: #5E35B1;
+            font-size: 16px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .badge-positive {
+            background: linear-gradient(135deg, #E3F2FD, #90CAF9);
+            color: #0D47A1;
+        }
+
+        .badge-negative {
+            background: linear-gradient(135deg, #FFEBEE, #EF9A9A);
+            color: #B71C1C;
+        }
+
+        .badge-question {
+            background: linear-gradient(135deg, #F3E5F5, #CE93D8);
+            color: #4A148C;
+        }
+
+        .badge-negative-question {
+            background: linear-gradient(135deg, #FFF3E0, #FFCC80);
+            color: #E65100;
+        }
+
+        .tips {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            color: #5E35B1;
+            font-size: 12px;
+            line-height: 1.8;
+            border: 2px solid rgba(124, 77, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tips p {
+            margin: 6px 0;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 9999;
+        }
+
+        @keyframes particleFly {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="startScreen" class="card">
+            <h1>📚 Go동사 과거완료진행형<br>말하기 연습</h1>
+            <p class="subtitle">음성으로 완벽하게 마스터하세요!</p>
+            
+            <div class="info-box">
+                <h2>✨ 연습 내용</h2>
+                <p style="font-size: 18px; margin-top: 10px; font-weight: 700;">had been going</p>
+                <p style="font-size: 13px; margin-top: 10px; opacity: 0.95; line-height: 1.6;">
+                    긍정평서문 8개 → 부정평서문 8개<br>
+                    긍정의문문 8개 → 부정의문문 8개<br>
+                    <strong style="font-size: 15px;">총 32개 문장!</strong>
+                </p>
+            </div>
+
+            <div id="totalScoreDisplay" class="score-display hidden">
+                <p style="font-size: 13px; margin-bottom: 8px; opacity: 0.9;">💎 총 누적 점수</p>
+                <p class="score"><span id="totalScore">0</span>점</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="startPractice()">🚀 시작하기</button>
+
+            <div class="tips">
+                <p>🎤 음성인식으로 자동 채점</p>
+                <p>⚡ 1번에 맞추면 10점!</p>
+                <p>💬 축약형도 OK! (hadn't)</p>
+                <p>📱 Safari / Chrome 사용</p>
+            </div>
+        </div>
+
+        <div id="practiceScreen" class="hidden">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                    <h1 style="margin: 0; font-size: 18px;">과거완료진행형</h1>
+                    <div style="text-align: right;">
+                        <p style="font-size: 11px; color: #666; font-weight: 600;">총 점수</p>
+                        <p style="font-size: 26px; font-weight: 900; background: linear-gradient(135deg, #3F51B5, #5E35B1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><span id="currentScore">0</span>점</p>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+
+                <div class="instruction">
+                    <div id="sectionBadge" class="section-badge badge-positive">긍정평서문</div>
+                    <p class="instruction-title" id="currentInstruction">1인칭 단수 긍정평서문</p>
+                    <p id="attemptInfo" style="font-size: 12px; color: #666; margin-top: 8px; font-weight: 600;"></p>
+                </div>
+
+                <div style="overflow-x: auto; margin-bottom: 18px;">
+                    <table id="practiceTable">
+                        <thead>
+                            <tr>
+                                <th>인칭</th>
+                                <th>긍정</th>
+                                <th>부정</th>
+                                <th>의문</th>
+                                <th>부정<br>의문</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="feedbackArea"></div>
+
+                <button class="btn btn-mic" id="micBtn" onclick="startListening()">🎤 마이크</button>
+            </div>
+        </div>
+
+        <div id="celebrationScreen" class="card hidden">
+            <div class="celebration">
+                <div class="trophy">🏆</div>
+                <h2 style="font-size: 32px; background: linear-gradient(135deg, #3F51B5, #5E35B1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; font-weight: 900;">완벽! 🎉</h2>
+                <p style="font-size: 16px; color: #666; margin-bottom: 20px; font-weight: 600;">과거완료진행형 마스터!</p>
+                
+                <div style="background: linear-gradient(135deg, #7C4DFF 0%, #9C27B0 100%); color: white; padding: 20px; border-radius: 20px; margin: 20px 0; box-shadow: 0 15px 35px rgba(124, 77, 255, 0.5);">
+                    <p style="font-size: 14px; margin-bottom: 10px; opacity: 0.9;">이번 획득 점수</p>
+                    <p style="font-size: 48px; font-weight: 900; text-shadow: 0 3px 10px rgba(0,0,0,0.2);"><span id="earnedScore">0</span>점</p>
+                </div>
+
+                <div class="score-display">
+                    <p style="font-size: 13px; margin-bottom: 8px; opacity: 0.9;">💎 총 누적 점수</p>
+                    <p class="score"><span id="finalTotalScore">0</span>점</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="startPractice()">🔄 다시 도전</button>
+                <button class="btn btn-secondary" onclick="resetApp()">🏠 처음으로</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let state = {
+            currentIndex: 0,
+            answers: {},
+            attempts: {},
+            startTime: null,
+            totalScore: 0,
+            processing: false
+        };
+
+        const questions = [
+            // 긍정평서문
+            { label: '1인칭단수', answer: 'I had been going', type: 'positive' },
+            { label: '2인칭단수', answer: 'You had been going', type: 'positive' },
+            { label: '3인칭단수(남)', answer: 'He had been going', type: 'positive' },
+            { label: '3인칭단수(여)', answer: 'She had been going', type: 'positive' },
+            { label: '3인칭단수(사물)', answer: 'It had been going', type: 'positive' },
+            { label: '1인칭복수', answer: 'We had been going', type: 'positive' },
+            { label: '2인칭복수', answer: 'You had been going', type: 'positive' },
+            { label: '3인칭복수', answer: 'They had been going', type: 'positive' },
+            
+            // 부정평서문
+            { label: '1인칭단수', answer: "I hadn't been going", type: 'negative' },
+            { label: '2인칭단수', answer: "You hadn't been going", type: 'negative' },
+            { label: '3인칭단수(남)', answer: "He hadn't been going", type: 'negative' },
+            { label: '3인칭단수(여)', answer: "She hadn't been going", type: 'negative' },
+            { label: '3인칭단수(사물)', answer: "It hadn't been going", type: 'negative' },
+            { label: '1인칭복수', answer: "We hadn't been going", type: 'negative' },
+            { label: '2인칭복수', answer: "You hadn't been going", type: 'negative' },
+            { label: '3인칭복수', answer: "They hadn't been going", type: 'negative' },
+
+            // 긍정의문문
+            { label: '1인칭단수', answer: 'Had I been going?', type: 'question' },
+            { label: '2인칭단수', answer: 'Had you been going?', type: 'question' },
+            { label: '3인칭단수(남)', answer: 'Had he been going?', type: 'question' },
+            { label: '3인칭단수(여)', answer: 'Had she been going?', type: 'question' },
+            { label: '3인칭단수(사물)', answer: 'Had it been going?', type: 'question' },
+            { label: '1인칭복수', answer: 'Had we been going?', type: 'question' },
+            { label: '2인칭복수', answer: 'Had you been going?', type: 'question' },
+            { label: '3인칭복수', answer: 'Had they been going?', type: 'question' },
+
+            // 부정의문문
+            { label: '1인칭단수', answer: "Hadn't I been going?", type: 'negative-question' },
+            { label: '2인칭단수', answer: "Hadn't you been going?", type: 'negative-question' },
+            { label: '3인칭단수(남)', answer: "Hadn't he been going?", type: 'negative-question' },
+            { label: '3인칭단수(여)', answer: "Hadn't she been going?", type: 'negative-question' },
+            { label: '3인칭단수(사물)', answer: "Hadn't it been going?", type: 'negative-question' },
+            { label: '1인칭복수', answer: "Hadn't we been going?", type: 'negative-question' },
+            { label: '2인칭복수', answer: "Hadn't you been going?", type: 'negative-question' },
+            { label: '3인칭복수', answer: "Hadn't they been going?", type: 'negative-question' }
+        ];
+
+        const persons = [
+            { label: '1인칭단수' },
+            { label: '2인칭단수' },
+            { label: '3인칭단수(남)' },
+            { label: '3인칭단수(여)' },
+            { label: '3인칭단수(사물)' },
+            { label: '1인칭복수' },
+            { label: '2인칭복수' },
+            { label: '3인칭복수' }
+        ];
+
+        function expandContractions(text) {
+            let expanded = text.toLowerCase().trim();
+            // 축약 처리
+            expanded = expanded.replace(/hadn't/g, 'had not');
+            expanded = expanded.replace(/hadnt/g, 'had not');
+            expanded = expanded.replace(/he'd/g, 'he had');
+            expanded = expanded.replace(/she'd/g, 'she had');
+            expanded = expanded.replace(/it'd/g, 'it had');
+            expanded = expanded.replace(/we'd/g, 'we had');
+            expanded = expanded.replace(/they'd/g, 'they had');
+            expanded = expanded.replace(/you'd/g, 'you had');
+            expanded = expanded.replace(/i'd/g, 'i had');
+            
+            // 음성인식 오류 처리
+            expanded = expanded.replace(/you're/g, 'you');
+            expanded = expanded.replace(/youre/g, 'you');
+            expanded = expanded.replace(/your/g, 'you');
+            expanded = expanded.replace(/we're/g, 'we');
+            expanded = expanded.replace(/there/g, 'they');
+            expanded = expanded.replace(/their/g, 'they');
+            expanded = expanded.replace(/they're/g, 'they');
+            expanded = expanded.replace(/bean/g, 'been');
+            expanded = expanded.replace(/bin/g, 'been');
+            expanded = expanded.replace(/being/g, 'been');
+            
+            return expanded;
+        }
+
+        function createParticles(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.animation = `particleFly 1s ease-out forwards`;
+                particle.style.animationDelay = (i * 0.04) + 's';
+                particle.style.transform = `rotate(${Math.random() * 360}deg) translateX(${Math.random() * 100 - 50}px)`;
+                particle.style.background = `hsl(${Math.random() * 60 + 260}, 100%, 70%)`;
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        function startPractice() {
+            state.currentIndex = 0;
+            state.answers = {};
+            state.attempts = {};
+            state.startTime = Date.now();
+            state.processing = false;
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.add('hidden');
+            document.getElementById('practiceScreen').classList.remove('hidden');
+            document.getElementById('currentScore').textContent = state.totalScore;
+            
+            renderTable();
+            updateInstruction();
+            updateProgress();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            persons.forEach((person, idx) => {
+                const row = tbody.insertRow();
+                const current = questions[state.currentIndex];
+                if (person.label === current.label && 
+                    ((state.currentIndex < 8 && current.type === 'positive') ||
+                     (state.currentIndex >= 8 && state.currentIndex < 16 && current.type === 'negative') ||
+                     (state.currentIndex >= 16 && state.currentIndex < 24 && current.type === 'question') ||
+                     (state.currentIndex >= 24 && current.type === 'negative-question'))) {
+                    row.classList.add('current-row');
+                }
+
+                const cellLabel = row.insertCell(0);
+                cellLabel.textContent = person.label;
+                cellLabel.style.fontWeight = 'bold';
+                cellLabel.style.fontSize = '10px';
+
+                ['positive', 'negative', 'question', 'negative-question'].forEach(type => {
+                    const cell = row.insertCell();
+                    const key = `${idx}-${type}`;
+                    if (state.answers[key]) {
+                        const attempts = state.attempts[key] || 1;
+                        let badge = '';
+                        if (attempts === 1) badge = '<span class="attempts-badge perfect">⚡</span>';
+                        else if (attempts === 2) badge = '<span class="attempts-badge good">✓</span>';
+                        else badge = '<span class="attempts-badge">✓</span>';
+                        cell.innerHTML = `<span class="correct-answer">✓</span>${badge}`;
+                    }
+                });
+            });
+        }
+
+        function updateInstruction() {
+            const current = questions[state.currentIndex];
+            const currentKey = `${state.currentIndex}`;
+            const currentAttempts = state.attempts[currentKey] || 0;
+            
+            let typeText = '';
+            let badgeClass = '';
+            let badgeText = '';
+            
+            if (current.type === 'positive') {
+                typeText = '긍정평서문'; badgeClass = 'badge-positive'; badgeText = '긍정';
+            } else if (current.type === 'negative') {
+                typeText = '부정평서문'; badgeClass = 'badge-negative'; badgeText = '부정';
+            } else if (current.type === 'question') {
+                typeText = '긍정의문문'; badgeClass = 'badge-question'; badgeText = '의문';
+            } else {
+                typeText = '부정의문문'; badgeClass = 'badge-negative-question'; badgeText = '부정의문';
+            }
+
+            document.getElementById('sectionBadge').className = 'section-badge ' + badgeClass;
+            document.getElementById('sectionBadge').textContent = badgeText;
+            document.getElementById('currentInstruction').textContent = `${current.label} ${typeText}`;
+            
+            if (currentAttempts > 0) {
+                document.getElementById('attemptInfo').textContent = `${currentAttempts}번 시도 중 💪`;
+            } else {
+                document.getElementById('attemptInfo').textContent = '';
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((state.currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function checkAnswer(spokenText) {
+            if (state.processing) return;
+            state.processing = true;
+
+            const current = questions[state.currentIndex];
+            const correct = current.answer;
+            const spoken = expandContractions(spokenText);
+            
+            let isCorrect = false;
+            
+            // 긍정평서문
+            if (correct === 'I had been going') {
+                isCorrect = spoken.includes('i') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'You had been going' && current.type === 'positive') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/) || spoken.match(/\byour\b/);
+                isCorrect = hasYou && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'He had been going') {
+                isCorrect = spoken.includes('he') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'She had been going') {
+                isCorrect = spoken.includes('she') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'It had been going') {
+                isCorrect = spoken.includes('it') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'We had been going') {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = hasWe && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'They had been going') {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = hasThey && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            // 부정평서문
+            else if (correct === "I hadn't been going") {
+                isCorrect = spoken.includes('i') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "You hadn't been going" && current.type === 'negative') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/) || spoken.match(/\byour\b/);
+                isCorrect = hasYou && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "He hadn't been going") {
+                isCorrect = spoken.includes('he') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "She hadn't been going") {
+                isCorrect = spoken.includes('she') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "It hadn't been going") {
+                isCorrect = spoken.includes('it') && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "We hadn't been going") {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = hasWe && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "They hadn't been going") {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = hasThey && spoken.includes('had') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            // 긍정의문문
+            else if (correct === 'Had I been going?') {
+                isCorrect = spoken.includes('had') && spoken.includes('i') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'Had you been going?' && current.type === 'question') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/) || spoken.match(/\byour\b/);
+                isCorrect = spoken.includes('had') && hasYou && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'Had he been going?') {
+                isCorrect = spoken.includes('had') && spoken.includes('he') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'Had she been going?') {
+                isCorrect = spoken.includes('had') && spoken.includes('she') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'Had it been going?') {
+                isCorrect = spoken.includes('had') && spoken.includes('it') && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'Had we been going?') {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = spoken.includes('had') && hasWe && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            else if (correct === 'Had they been going?') {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = spoken.includes('had') && hasThey && spoken.includes('been') && spoken.includes('going') && !spoken.includes('not');
+            }
+            // 부정의문문
+            else if (correct === "Hadn't I been going?") {
+                isCorrect = spoken.includes('had') && spoken.includes('i') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "Hadn't you been going?" && current.type === 'negative-question') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/) || spoken.match(/\byour\b/);
+                isCorrect = spoken.includes('had') && hasYou && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "Hadn't he been going?") {
+                isCorrect = spoken.includes('had') && spoken.includes('he') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "Hadn't she been going?") {
+                isCorrect = spoken.includes('had') && spoken.includes('she') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "Hadn't it been going?") {
+                isCorrect = spoken.includes('had') && spoken.includes('it') && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "Hadn't we been going?") {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = spoken.includes('had') && hasWe && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+            else if (correct === "Hadn't they been going?") {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = spoken.includes('had') && hasThey && spoken.includes('been') && spoken.includes('going') && spoken.includes('not');
+            }
+
+            const feedbackArea = document.getElementById('feedbackArea');
+            const currentKey = `${state.currentIndex}`;
+            
+            if (isCorrect) {
+                const attempts = (state.attempts[currentKey] || 0) + 1;
+                let message = '정답! ✅';
+                if (attempts === 1) message = '완벽! ⚡';
+                
+                feedbackArea.innerHTML = `<div class="feedback correct">${message}</div>`;
+                createParticles(window.innerWidth / 2, window.innerHeight / 2);
+                
+                const personIdx = persons.findIndex(p => p.label === current.label);
+                const key = `${personIdx}-${current.type}`;
+                state.answers[key] = correct;
+                state.attempts[key] = attempts;
+                
+                renderTable();
+                
+                setTimeout(() => {
+                    feedbackArea.innerHTML = '';
+                    moveToNext();
+                }, 1200);
+            } else {
+                state.attempts[currentKey] = (state.attempts[currentKey] || 0) + 1;
+                feedbackArea.innerHTML = `<div class="feedback wrong">❌ 다시!<br><small style="font-size: 13px;">"${spokenText}"</small></div>`;
+                updateInstruction();
+                
+                setTimeout(() => {
+                    feedbackArea.innerHTML = '';
+                    state.processing = false;
+                }, 2000);
+            }
+        }
+
+        function moveToNext() {
+            if (state.currentIndex < questions.length - 1) {
+                state.currentIndex++;
+                updateInstruction();
+                updateProgress();
+                renderTable();
+                state.processing = false;
+            } else {
+                finishPractice();
+            }
+        }
+
+        function finishPractice() {
+            let earnedScore = 0;
+            Object.keys(state.attempts).forEach(key => {
+                const attempts = state.attempts[key];
+                if (attempts === 1) earnedScore += 10;
+                else if (attempts === 2) earnedScore += 5;
+                else earnedScore += 1;
+            });
+
+            state.totalScore += earnedScore;
+
+            document.getElementById('earnedScore').textContent = earnedScore;
+            document.getElementById('finalTotalScore').textContent = state.totalScore;
+            document.getElementById('totalScore').textContent = state.totalScore;
+
+            document.getElementById('practiceScreen').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.remove('hidden');
+            document.getElementById('totalScoreDisplay').classList.remove('hidden');
+            
+            createParticles(window.innerWidth / 2, window.innerHeight / 3);
+        }
+
+        function startListening() {
+            if (state.processing) return;
+
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('음성인식이 지원되지 않는 브라우저입니다.\n\n📱 Safari 또는 Chrome을 사용해주세요');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            const micBtn = document.getElementById('micBtn');
+
+            recognition.onstart = () => {
+                micBtn.classList.add('listening');
+                micBtn.innerHTML = '🔴 듣는 중';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                checkAnswer(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                document.getElementById('feedbackArea').innerHTML = 
+                    `<div class="feedback error">음성 인식 실패<br>다시 시도해주세요</div>`;
+                setTimeout(() => {
+                    document.getElementById('feedbackArea').innerHTML = '';
+                    state.processing = false;
+                }, 2000);
+            };
+
+            recognition.onend = () => {
+                micBtn.classList.remove('listening');
+                micBtn.innerHTML = '🎤 마이크';
+            };
+
+            recognition.start();
+        }
+
+        function resetApp() {
+            state.totalScore = 0;
+            document.getElementById('totalScore').textContent = 0;
+            document.getElementById('totalScoreDisplay').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>

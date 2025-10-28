@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Do동사 과거 시제 말하기 연습</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 20%, #f093fb 40%, #4facfe 60%, #00f2fe 80%, #667eea 100%);
+            background-size: 400% 400%;
+            animation: diamondShimmer 15s ease infinite;
+            min-height: 100vh;
+            height: 100vh;
+            padding: 8px;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes diamondShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 35%, rgba(102, 126, 234, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 75% 65%, rgba(240, 147, 251, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(0, 242, 254, 0.5) 0%, transparent 50%);
+            animation: jewelGlow 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes jewelGlow {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+            50% { transform: scale(1.3) rotate(180deg); opacity: 0.9; }
+        }
+
+        /* 반짝이는 다이아몬드 효과 */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(2px 2px at 50% 50%, white, transparent),
+                radial-gradient(2px 2px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 87%, white, transparent),
+                radial-gradient(1px 1px at 10% 80%, white, transparent),
+                radial-gradient(1px 1px at 45% 23%, white, transparent);
+            background-size: 200% 200%;
+            animation: sparkleMove 20s linear infinite;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes sparkleMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                0 0 120px rgba(102, 126, 234, 0.6),
+                0 0 60px rgba(240, 147, 251, 0.5),
+                inset 0 1px 0 rgba(255,255,255,1),
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+            margin-bottom: 10px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            animation: cardGlitter 8s ease-in-out infinite;
+        }
+
+        @keyframes cardGlitter {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.01); }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe, #00f2fe, #667eea);
+            background-size: 400% 400%;
+            animation: borderJewel 10s linear infinite;
+            z-index: -1;
+            border-radius: 20px;
+            opacity: 0.7;
+        }
+
+        @keyframes borderJewel {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.8) 50%, transparent 70%);
+            animation: crystalShine 5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes crystalShine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        h1 {
+            font-size: 18px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe, #00f2fe, #667eea);
+            background-size: 300% 300%;
+            animation: jewelText 5s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 5px;
+            line-height: 1.2;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.8)) drop-shadow(0 0 10px rgba(240, 147, 251, 0.6));
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes jewelText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 300% 300%;
+            animation: jewelShimmer 8s ease infinite;
+            color: white;
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: 
+                0 10px 40px rgba(102, 126, 234, 0.6),
+                0 0 60px rgba(240, 147, 251, 0.5),
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes jewelShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .info-box h2 {
+            font-size: 15px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.8);
+            animation: gemPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gemPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 300% 300%;
+            animation: jewelShimmer 5s ease infinite;
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: 
+                0 10px 40px rgba(102, 126, 234, 0.7),
+                0 0 60px rgba(118, 75, 162, 0.5);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-display .score {
+            font-size: 28px;
+            font-weight: 900;
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 1),
+                0 0 30px rgba(102, 126, 234, 0.8),
+                0 0 45px rgba(240, 147, 251, 0.6);
+            animation: scoreGem 2.5s ease-in-out infinite;
+        }
+
+        @keyframes scoreGem {
+            0%, 100% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% { 
+                transform: scale(1.08);
+                filter: brightness(1.3);
+            }
+        }
+
+        .progress-bar {
+            background: rgba(0,0,0,0.25);
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 100%;
+            animation: progressGem 3s linear infinite;
+            height: 100%;
+            transition: width 0.4s ease;
+            box-shadow: 
+                0 0 25px rgba(102, 126, 234, 1),
+                0 0 50px rgba(240, 147, 251, 0.8);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: progressGlitter 2s linear infinite;
+        }
+
+        @keyframes progressGem {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        @keyframes progressGlitter {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .instruction {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8ff 100%);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .instruction::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            animation: borderGem 5s linear infinite;
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        @keyframes borderGem {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 30px rgba(102, 126, 234, 0.6);
+            animation: badgeGem 2.5s ease-in-out infinite;
+        }
+
+        @keyframes badgeGem {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .badge-positive { 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .badge-question { 
+            background: linear-gradient(135deg, #f093fb, #4facfe);
+        }
+        .badge-negative { 
+            background: linear-gradient(135deg, #ff6b9d, #c471ed);
+        }
+        .badge-negative-question { 
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        }
+
+        .instruction-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+            margin-bottom: 12px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2), 0 0 50px rgba(102, 126, 234, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        th, td {
+            padding: 6px 2px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            color: white;
+            font-weight: 800;
+            font-size: 9px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        td {
+            font-size: 8px;
+            color: #666;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .current-row {
+            background: linear-gradient(90deg, #e8eaff 0%, #f5e8ff 50%, #e8f9ff 100%) !important;
+            animation: rowGem 2.5s ease-in-out infinite;
+        }
+
+        @keyframes rowGem {
+            0%, 100% { 
+                box-shadow: inset 0 0 20px rgba(102, 126, 234, 0.4);
+            }
+            50% { 
+                box-shadow: inset 0 0 30px rgba(240, 147, 251, 0.5);
+            }
+        }
+
+        .correct-answer {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 9px;
+        }
+
+        .attempts-badge {
+            font-size: 10px;
+            margin-left: 2px;
+            animation: badgeSparkle 0.6s ease-in-out;
+        }
+
+        @keyframes badgeSparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.5) rotate(180deg); }
+        }
+
+        .attempts-badge.perfect {
+            color: #f39c12;
+            filter: drop-shadow(0 0 8px rgba(243, 156, 18, 1));
+        }
+
+        .attempts-badge.good {
+            color: #667eea;
+            filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.8));
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            background-size: 300% 300%;
+            animation: buttonGem 4s ease infinite;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5), 0 0 40px rgba(240, 147, 251, 0.4);
+        }
+
+        @keyframes buttonGem {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+        }
+
+        .btn-mic {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 300% 300%;
+            animation: buttonGem 4s ease infinite;
+            color: white;
+            font-size: 16px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 
+                0 12px 40px rgba(102, 126, 234, 0.7),
+                0 0 60px rgba(240, 147, 251, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-mic.listening {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c471ed 100%);
+            animation: micGem 1.3s infinite;
+        }
+
+        @keyframes micGem {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 12px 40px rgba(255, 107, 157, 0.6), 0 0 80px rgba(196, 113, 237, 0.8);
+            }
+            50% { 
+                transform: scale(1.1); 
+                box-shadow: 0 15px 50px rgba(255, 107, 157, 0.9), 0 0 100px rgba(196, 113, 237, 1);
+            }
+        }
+
+        .feedback {
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            animation: feedbackGem 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes feedbackGem {
+            from { opacity: 0; transform: translateY(-30px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #e8eaff, #f5e8ff, #e8f9ff);
+            color: #667eea;
+            border: 3px solid #667eea;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6), 0 0 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .feedback.wrong {
+            background: linear-gradient(135deg, #ffe5e5, #ffcccc);
+            color: #e74c3c;
+            border: 3px solid #e74c3c;
+            box-shadow: 0 8px 30px rgba(231, 76, 60, 0.5);
+        }
+
+        .feedback.error {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+            border: 3px solid #ffc107;
+            box-shadow: 0 8px 30px rgba(255, 193, 7, 0.5);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .tips {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #e74c3c;
+            font-weight: 700;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tips p {
+            margin: 3px 0;
+        }
+
+        .celebration {
+            text-align: center;
+            animation: celebrationGem 0.9s ease-out;
+        }
+
+        @keyframes celebrationGem {
+            0% { opacity: 0; transform: scale(0.7) rotate(-15deg); }
+            50% { transform: scale(1.2) rotate(15deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .celebration h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            animation: jewelText 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            filter: drop-shadow(0 0 30px rgba(102, 126, 234, 1)) drop-shadow(0 0 20px rgba(240, 147, 251, 0.8));
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 16px; }
+            .card { padding: 12px; }
+            table { font-size: 8px; }
+            th, td { padding: 5px 2px; }
+        }
+
+        /* 보석 파티클 효과 */
+        .gem-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 1), rgba(240, 147, 251, 0));
+            border-radius: 50%;
+            pointer-events: none;
+            animation: gemFloat 5s ease-in-out infinite;
+            z-index: 0;
+            box-shadow: 
+                0 0 15px rgba(102, 126, 234, 1), 
+                0 0 30px rgba(240, 147, 251, 0.8),
+                0 0 45px rgba(79, 172, 254, 0.6);
+        }
+
+        @keyframes gemFloat {
+            0%, 100% { transform: translateY(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: scale(1.2); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-130vh) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 시작 화면 -->
+        <div id="startScreen" class="card">
+            <h1>💎 Do동사 과거 시제<br>말하기 연습</h1>
+            <p class="subtitle">음성으로 완벽하게 마스터하세요!</p>
+            
+            <div class="info-box">
+                <h2>✨ 연습 내용</h2>
+                <p style="font-size: 16px; margin-top: 8px;">Do동사 과거형 완전판</p>
+                <p style="font-size: 11px; margin-top: 8px; opacity: 0.95;">
+                    긍정문 8개 → 의문문 8개<br>
+                    부정문 8개 → 부정의문문 8개<br>
+                    <strong style="font-size: 13px;">총 32개 문장!</strong>
+                </p>
+            </div>
+
+            <div id="totalScoreDisplay" class="score-display hidden">
+                <p style="font-size: 11px; margin-bottom: 4px; opacity: 0.9;">💎 총 누적 점수</p>
+                <p class="score"><span id="totalScore">0</span>점</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="startPractice()">🚀 시작하기</button>
+
+            <div class="tips">
+                <p>🎤 음성인식으로 자동 채점</p>
+                <p>⚡ 1번에 맞추면 10점!</p>
+                <p>📱 아이폰: Safari / 안드로이드: Chrome</p>
+            </div>
+        </div>
+
+        <!-- 연습 화면 -->
+        <div id="practiceScreen" class="hidden">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; position: relative; z-index: 1;">
+                    <h1 style="margin: 0; font-size: 15px;">Do 과거</h1>
+                    <div style="text-align: right;">
+                        <p style="font-size: 9px; color: #666;">총 점수</p>
+                        <p style="font-size: 20px; font-weight: 900; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><span id="currentScore">0</span>점</p>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+
+                <div class="instruction">
+                    <div id="sectionBadge" class="section-badge badge-positive">긍정문</div>
+                    <p class="instruction-title" id="currentInstruction">I 긍정문을 말하세요</p>
+                    <p id="attemptInfo" style="font-size: 10px; color: #666; margin-top: 4px;"></p>
+                </div>
+
+                <div id="feedbackArea"></div>
+
+                <div style="overflow-x: auto; margin-bottom: 12px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">인칭</th>
+                                <th style="width: 22%;">긍정</th>
+                                <th style="width: 22%;">의문</th>
+                                <th style="width: 22%;">부정</th>
+                                <th style="width: 19%;">부정<br>의문</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-mic" id="micBtn" onclick="startListening()">
+                    🎤 마이크 클릭
+                </button>
+            </div>
+        </div>
+
+        <!-- 완료 화면 -->
+        <div id="celebrationScreen" class="hidden">
+            <div class="card celebration">
+                <h2>🎉 완료!</h2>
+                <div class="score-display">
+                    <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">이번 라운드 획득 점수</div>
+                    <div class="score" id="earnedScore">0</div>
+                </div>
+                <div class="score-display" style="margin-top: 10px;">
+                    <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">전체 누적 점수</div>
+                    <div class="score" id="finalTotalScore">0</div>
+                </div>
+                <button class="btn btn-primary" onclick="startPractice()" style="margin-top: 10px;">
+                    🔄 다시 연습하기
+                </button>
+                <button class="btn btn-primary" onclick="resetApp()" style="margin-top: 8px; background: linear-gradient(135deg, #95a5a6, #7f8c8d);">
+                    🏠 처음으로
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 보석 파티클 효과 생성
+        function createGemParticles() {
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'gem-particle';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                
+                const colors = [
+                    'rgba(102, 126, 234, 1)',
+                    'rgba(118, 75, 162, 1)',
+                    'rgba(240, 147, 251, 1)',
+                    'rgba(79, 172, 254, 1)',
+                    'rgba(0, 242, 254, 1)'
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+                particle.style.boxShadow = `0 0 15px ${color}, 0 0 30px ${color.replace('1)', '0.8)')}, 0 0 45px ${color.replace('1)', '0.6)')}`;
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 7000);
+            }, 250);
+        }
+        createGemParticles();
+
+        const persons = [
+            { label: 'I', positive: 'I did exercise', negative: "I didn't do exercise", question: 'Did I do exercise?', negativeQuestion: "Didn't I do exercise?" },
+            { label: 'You', positive: 'You did exercise', negative: "You didn't do exercise", question: 'Did you do exercise?', negativeQuestion: "Didn't you do exercise?" },
+            { label: 'He', positive: 'He did exercise', negative: "He didn't do exercise", question: 'Did he do exercise?', negativeQuestion: "Didn't he do exercise?" },
+            { label: 'She', positive: 'She did exercise', negative: "She didn't do exercise", question: 'Did she do exercise?', negativeQuestion: "Didn't she do exercise?" },
+            { label: 'It', positive: 'It did exercise', negative: "It didn't do exercise", question: 'Did it do exercise?', negativeQuestion: "Didn't it do exercise?" },
+            { label: 'We', positive: 'We did exercise', negative: "We didn't do exercise", question: 'Did we do exercise?', negativeQuestion: "Didn't we do exercise?" },
+            { label: 'You(pl)', positive: 'You did exercise', negative: "You didn't do exercise", question: 'Did you do exercise?', negativeQuestion: "Didn't you do exercise?" },
+            { label: 'They', positive: 'They did exercise', negative: "They didn't do exercise", question: 'Did they do exercise?', negativeQuestion: "Didn't they do exercise?" }
+        ];
+
+        let questions = [];
+        let state = {
+            currentIndex: 0,
+            answers: {},
+            attempts: {},
+            totalScore: 0,
+            startTime: null,
+            processing: false
+        };
+
+        function generateQuestions() {
+            questions = [];
+            
+            persons.forEach((person, idx) => {
+                questions.push({ label: person.label, type: 'positive', personIdx: idx, answer: person.positive });
+            });
+            
+            persons.forEach((person, idx) => {
+                questions.push({ label: person.label, type: 'question', personIdx: idx, answer: person.question });
+            });
+            
+            persons.forEach((person, idx) => {
+                questions.push({ label: person.label, type: 'negative', personIdx: idx, answer: person.negative });
+            });
+            
+            persons.forEach((person, idx) => {
+                questions.push({ label: person.label, type: 'negative-question', personIdx: idx, answer: person.negativeQuestion });
+            });
+        }
+
+        function startPractice() {
+            generateQuestions();
+            state.currentIndex = 0;
+            state.answers = {};
+            state.attempts = {};
+            state.startTime = Date.now();
+            state.processing = false;
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.add('hidden');
+            document.getElementById('practiceScreen').classList.remove('hidden');
+            document.getElementById('currentScore').textContent = state.totalScore;
+            
+            renderTable();
+            updateInstruction();
+            updateProgress();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            persons.forEach((person, idx) => {
+                const row = tbody.insertRow();
+                const current = questions[state.currentIndex];
+                if (person.label === current.label && 
+                    ((state.currentIndex < 8 && current.type === 'positive') ||
+                     (state.currentIndex >= 8 && state.currentIndex < 16 && current.type === 'question') ||
+                     (state.currentIndex >= 16 && state.currentIndex < 24 && current.type === 'negative') ||
+                     (state.currentIndex >= 24 && current.type === 'negative-question'))) {
+                    row.classList.add('current-row');
+                }
+
+                const cellLabel = row.insertCell(0);
+                cellLabel.textContent = person.label;
+                cellLabel.style.fontWeight = 'bold';
+                cellLabel.style.fontSize = '9px';
+
+                ['positive', 'question', 'negative', 'negative-question'].forEach(type => {
+                    const cell = row.insertCell();
+                    const key = `${idx}-${type}`;
+                    if (state.answers[key]) {
+                        const attempts = state.attempts[key] || 1;
+                        let badge = '';
+                        if (attempts === 1) badge = '<span class="attempts-badge perfect">⚡</span>';
+                        else if (attempts === 2) badge = '<span class="attempts-badge good">✓</span>';
+                        else badge = '<span class="attempts-badge">✓</span>';
+                        cell.innerHTML = `<span class="correct-answer">${state.answers[key]}</span>${badge}`;
+                    }
+                });
+            });
+        }
+
+        function updateInstruction() {
+            const current = questions[state.currentIndex];
+            const currentKey = `${state.currentIndex}`;
+            const currentAttempts = state.attempts[currentKey] || 0;
+            
+            let typeText = '';
+            let badgeClass = '';
+            let badgeText = '';
+            
+            if (current.type === 'positive') {
+                typeText = '긍정문'; badgeClass = 'badge-positive'; badgeText = '긍정문';
+            } else if (current.type === 'question') {
+                typeText = '의문문'; badgeClass = 'badge-question'; badgeText = '의문문';
+            } else if (current.type === 'negative') {
+                typeText = '부정문'; badgeClass = 'badge-negative'; badgeText = '부정문';
+            } else {
+                typeText = '부정의문문'; badgeClass = 'badge-negative-question'; badgeText = '부정의문문';
+            }
+
+            document.getElementById('sectionBadge').className = 'section-badge ' + badgeClass;
+            document.getElementById('sectionBadge').textContent = badgeText;
+            document.getElementById('currentInstruction').textContent = `${current.label} ${typeText}을 말하세요`;
+            
+            if (currentAttempts > 0) {
+                document.getElementById('attemptInfo').textContent = `${currentAttempts}번 시도 중... 💪`;
+            } else {
+                document.getElementById('attemptInfo').textContent = '';
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((state.currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function expandContractions(text) {
+            return text.toLowerCase()
+                .replace(/didn't/g, 'did not')
+                .replace(/[^\w\s']/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function checkAnswer(spokenText) {
+            if (state.processing) return;
+            state.processing = true;
+
+            const current = questions[state.currentIndex];
+            const correct = current.answer;
+            const spoken = expandContractions(spokenText);
+            
+            let isCorrect = false;
+            
+            // 긍정문 체크 - did exercise
+            if (correct === 'I did exercise') {
+                isCorrect = spoken.includes('i') && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'You did exercise' && current.type === 'positive') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/);
+                isCorrect = hasYou && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'He did exercise') {
+                isCorrect = spoken.includes('he') && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'She did exercise') {
+                isCorrect = spoken.includes('she') && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'It did exercise') {
+                isCorrect = spoken.includes('it') && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'We did exercise') {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = hasWe && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'They did exercise') {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = hasThey && spoken.includes('did') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            // 부정문 체크 - didn't do exercise
+            else if (correct === "I didn't do exercise") {
+                isCorrect = spoken.includes('i') && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "You didn't do exercise" && current.type === 'negative') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/);
+                isCorrect = hasYou && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "He didn't do exercise") {
+                isCorrect = spoken.includes('he') && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "She didn't do exercise") {
+                isCorrect = spoken.includes('she') && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "It didn't do exercise") {
+                isCorrect = spoken.includes('it') && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "We didn't do exercise") {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = hasWe && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "They didn't do exercise") {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = hasThey && spoken.includes('did') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            // 긍정의문문 체크
+            else if (correct === 'Did I do exercise?') {
+                isCorrect = spoken.includes('did') && spoken.includes('i') && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'Did you do exercise?' && current.type === 'question') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/);
+                isCorrect = spoken.includes('did') && hasYou && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'Did he do exercise?') {
+                isCorrect = spoken.includes('did') && spoken.includes('he') && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'Did she do exercise?') {
+                isCorrect = spoken.includes('did') && spoken.includes('she') && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'Did it do exercise?') {
+                isCorrect = spoken.includes('did') && spoken.includes('it') && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'Did we do exercise?') {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = spoken.includes('did') && hasWe && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            else if (correct === 'Did they do exercise?') {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = spoken.includes('did') && hasThey && spoken.includes('do') && spoken.includes('exercise') && !spoken.includes('not');
+            }
+            // 부정의문문 체크
+            else if (correct === "Didn't I do exercise?") {
+                isCorrect = spoken.includes('did') && spoken.includes('i') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "Didn't you do exercise?" && current.type === 'negative-question') {
+                const hasYou = spoken.includes('you') || spoken.match(/\byou\b/);
+                isCorrect = spoken.includes('did') && hasYou && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "Didn't he do exercise?") {
+                isCorrect = spoken.includes('did') && spoken.includes('he') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "Didn't she do exercise?") {
+                isCorrect = spoken.includes('did') && spoken.includes('she') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "Didn't it do exercise?") {
+                isCorrect = spoken.includes('did') && spoken.includes('it') && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "Didn't we do exercise?") {
+                const hasWe = spoken.includes('we') || spoken.match(/\bwe\b/);
+                isCorrect = spoken.includes('did') && hasWe && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+            else if (correct === "Didn't they do exercise?") {
+                const hasThey = spoken.includes('they') || spoken.includes('there') || spoken.includes('their');
+                isCorrect = spoken.includes('did') && hasThey && spoken.includes('do') && spoken.includes('exercise') && spoken.includes('not');
+            }
+
+            const feedbackArea = document.getElementById('feedbackArea');
+            const currentKey = `${state.currentIndex}`;
+            
+            if (isCorrect) {
+                const attempts = (state.attempts[currentKey] || 0) + 1;
+                let message = '정답! ✅';
+                if (attempts === 1) message = '완벽해요! ⚡';
+                
+                feedbackArea.innerHTML = `<div class="feedback correct">${message}</div>`;
+                
+                const personIdx = persons.findIndex(p => p.label === current.label);
+                const key = `${personIdx}-${current.type}`;
+                state.answers[key] = correct;
+                state.attempts[key] = attempts;
+                
+                let points = 1;
+                if (attempts === 1) points = 10;
+                else if (attempts === 2) points = 5;
+                state.totalScore += points;
+                document.getElementById('currentScore').textContent = state.totalScore;
+                
+                renderTable();
+                
+                setTimeout(() => {
+                    feedbackArea.innerHTML = '';
+                    moveToNext();
+                }, 1000);
+            } else {
+                state.attempts[currentKey] = (state.attempts[currentKey] || 0) + 1;
+                feedbackArea.innerHTML = `<div class="feedback wrong">❌ 다시 도전!<br><small style="font-size: 11px;">들은 내용: "${spokenText}"</small></div>`;
+                updateInstruction();
+                
+                setTimeout(() => {
+                    feedbackArea.innerHTML = '';
+                    state.processing = false;
+                }, 1800);
+            }
+        }
+
+        function moveToNext() {
+            if (state.currentIndex < questions.length - 1) {
+                state.currentIndex++;
+                updateInstruction();
+                updateProgress();
+                renderTable();
+                state.processing = false;
+            } else {
+                finishPractice();
+            }
+        }
+
+        function finishPractice() {
+            const endTime = Date.now();
+            const elapsedMinutes = (endTime - state.startTime) / 1000 / 60;
+            
+            let earnedScore = 0;
+            Object.keys(state.attempts).forEach(key => {
+                const attempts = state.attempts[key];
+                if (attempts === 1) earnedScore += 10;
+                else if (attempts === 2) earnedScore += 5;
+                else earnedScore += 1;
+            });
+
+            document.getElementById('earnedScore').textContent = earnedScore + '점';
+            document.getElementById('finalTotalScore').textContent = state.totalScore + '점';
+            document.getElementById('totalScore').textContent = state.totalScore;
+
+            document.getElementById('practiceScreen').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.remove('hidden');
+            document.getElementById('totalScoreDisplay').classList.remove('hidden');
+        }
+
+        function startListening() {
+            if (state.processing) return;
+
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('음성인식이 지원되지 않는 브라우저입니다.\n\n📱 아이폰: Safari를 사용해주세요\n📱 안드로이드: Chrome을 사용해주세요');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            const micBtn = document.getElementById('micBtn');
+
+            recognition.onstart = () => {
+                micBtn.classList.add('listening');
+                micBtn.innerHTML = '🔴 듣는 중...';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                checkAnswer(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                document.getElementById('feedbackArea').innerHTML = 
+                    `<div class="feedback error">음성이 인식되지 않았습니다.<br>다시 시도해주세요.</div>`;
+                setTimeout(() => {
+                    document.getElementById('feedbackArea').innerHTML = '';
+                    state.processing = false;
+                }, 1800);
+            };
+
+            recognition.onend = () => {
+                micBtn.classList.remove('listening');
+                micBtn.innerHTML = '🎤 마이크 클릭';
+            };
+
+            recognition.start();
+        }
+
+        function resetApp() {
+            state.totalScore = 0;
+            document.getElementById('totalScore').textContent = 0;
+            document.getElementById('totalScoreDisplay').classList.add('hidden');
+            document.getElementById('celebrationScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>
